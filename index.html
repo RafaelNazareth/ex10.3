@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Div Interaction</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; padding: 20px; }
+        .container { max-width: 800px; margin: auto; }
+        .box { background: white; padding: 15px; margin-bottom: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        button { margin: 5px; padding: 8px 12px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        button:hover { opacity: 0.8; }
+        .btn1 { background-color: #3498db; color: white; }
+        .btn2 { background-color: #2ecc71; color: white; }
+        .btn3 { background-color: #e74c3c; color: white; }
+        input { padding: 8px; margin-bottom: 10px; width: 100%; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+        #dynamicText { font-weight: bold; color: #333; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Div 1 -->
+    <div class="box" id="box1">
+        <h3>Pergunta</h3>
+        <p>Qual pessoa canta essa música?</p>
+    </div>
+
+    <!-- Div 2 -->
+    <div class="box" id="box2">
+        <h3>Letra</h3>
+        <p>
+            Whenever, wherever <br> 
+            We're meant to be together <br> 
+            I'll be there, and you'll be near <br> 
+            And that's the deal, my dear
+        </p>
+    </div>
+
+    <!-- Div 3 (Form) -->
+    <div class="box" id="box3">
+        <h3>Resposta</h3>
+        <input type="text" id="userInput" placeholder="Digite seu nome aqui..." />
+        <br>
+        <button class="btn1" id="b1" onclick="changeText(1)">Shakira</button>
+        <button class="btn2" id="b2" onclick="changeText(2)">Madonna</button>
+        <button class="btn3" id="b3" onclick="changeText(3)">Lady Gaga</button>
+    </div>
+
+    <!-- Div 4 (Resultado) -->
+    <div class="box" id="box4">
+        <h3>Resultado</h3>
+        <p id="dynamicText">Aguardando sua resposta...</p>
+    </div>
+</div>
+
+<script>
+    function changeText(option) {
+        const textElement = document.getElementById("dynamicText");
+        const userName = document.getElementById("userInput").value.trim();
+        
+        // Validação simples para o nome
+        const name = userName === "" ? "Visitante" : userName;
+
+        if (option === 1) {
+            const cantor = document.getElementById("b1").innerText;
+            textElement.innerHTML = `<span style="color: #2ecc71;">✅ Parabéns está Correto!</span> ${name}, você acertou! É a ${cantor} com "Whenever, Wherever".`;
+        } else if (option === 2) {
+            textElement.innerHTML = `<span style="color: #e74c3c;">❌ Ops!Está errado!</span> Desculpe ${name}, não é a Madonna.`;
+        } else if (option === 3) {
+            textElement.innerHTML = `<span style="color: #e74c3c;">❌ Ops!Está errado!</span> Tente novamente ${name}, não é a Lady Gaga.`;
+        }
+    }
+</script>
+
+</body>
+</html>
